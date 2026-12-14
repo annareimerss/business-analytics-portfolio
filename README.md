@@ -1,63 +1,69 @@
 # PBS Utah Donor Prospect Analytics
 
-**Individual analytics portfolio | University of Utah, M.S. Business Analytics**
+**Individual project | University of Utah, M.S. Business Analytics**
 
 ## Project overview
 
-PBS Utah faced an approximately $2 million annual funding gap following the loss of federal funding in 2025. While major donors (defined in the project as giving at least $1,200 annually) account for a relatively small share of the donor file but a meaningful share of revenue, the organization lacked a repeatable way to identify promising mid-tier prospects in the $2,000–$15,000 range.
+PBS Utah faced an annual funding gap of approximately $2 million after losing federal funding in 2025. Major donors, defined in this project as people giving at least $1,200 per year, represent a relatively small portion of the donor file but contribute an important share of revenue. At the same time, the organization needed a more consistent way to identify promising mid-tier donors with the potential to increase their giving.
 
-The project explored how historical giving and engagement patterns could help a capacity-constrained Major Gifts team prioritize donor research and cultivation. The broader team objective was to develop an interpretable, repeatable prospect-ranking approach that could support fundraiser judgment—not replace it.
+This project explored how donor giving history and engagement data could help PBS Utah's Major Gifts team decide where to focus its limited research and outreach time. The goal was to develop a practical, easy-to-understand way to prioritize prospects that could support the team's judgment, not replace it.
 
 ## My individual work
 
-This repository contains my two individual notebook deliverables. They document my own exploratory and modeling work, rather than the notebooks submitted for the group assignments.
+This repository includes my individual exploratory data analysis and modeling notebooks. Both reflect my own work on the project and are separate from the group's shared notebook.
 
 ### 1. Individual exploratory data analysis
 
 [**PBS Utah Donor Prospect Analytics: Individual EDA**](notebooks/pbs-utah-individual-eda.html)
 
-The EDA examined annual giving distributions, the rarity of higher-value giving outcomes, and whether donor behaviors could provide useful signals for future upgrading. The analysis considered giving recency, frequency, amount and consistency; recurring-gift annualization; donor tenure and upgrade history; Passport engagement coverage; solicitation and cultivation history; and the risk of double-counting legacy household gifts.
+I started by looking at patterns in annual giving and how often donors reached higher giving levels. I explored whether factors such as giving recency, frequency, amount, consistency, donor tenure, and past upgrades could help identify donors with the potential to give more.
 
-The exploration also investigated a randomized fundraiser-contact holdout to assess whether outreach could affect subsequent giving, and to identify potential target leakage if contact information were used improperly as a predictor.
+I also looked at recurring gifts, Passport engagement data, and solicitation history. Part of this work involved understanding data quality issues, including incomplete engagement records and the possibility of counting legacy household gifts more than once.
+
+The EDA also examined the randomized fundraiser-contact holdout. This helped frame a more focused question about whether outreach was associated with changes in future giving and highlighted the importance of avoiding target leakage when working with contact information.
 
 ### 2. Individual modeling analysis
 
 [**PBS Utah Donor Prospect Analytics: Individual Modeling**](notebooks/pbs-utah-individual-modeling.html)
 
-The modeling work reframed the question around donors already selected for officers' call lists: which donors on that list appear to benefit most from a call?
+For the modeling portion, I focused on a practical question: among donors already selected for an officer's call list, which ones appear most likely to benefit from a call?
 
-Using the randomized contact comparison, the analysis found that, among listed donors giving below $1,200, those contacted were more likely to give at least $1,200 the following year than those not contacted (5.0% versus 2.4%) across the 2022–2025 analysis period. The observed benefit was concentrated among donors in the top half of the list by current giving. Prioritizing that half was estimated to retain 91% of the additional upgrades while requiring half as many calls.
+In the randomized contact comparison, donors on the list who were contacted were more likely to give at least $1,200 the following year than donors who were not contacted (5.0% compared with 2.4%) among donors who had previously given less than $1,200. This was observed across the 2022 to 2025 analysis period. The difference was most pronounced among donors in the top half of the list based on current giving. Focusing calls on that group was estimated to retain 91% of the additional upgrades while requiring half as many calls.
 
-Across three time-based evaluation years, five statistical approaches—including three uplift models—did not outperform the simple benchmark of ranking donors by current giving. The notebook therefore recommends using current giving as a practical prioritization rule while retaining a randomized holdout to continue measuring the effect of outreach.
+I also compared five statistical approaches, including three uplift models, across three time-based evaluation years. None performed better than the straightforward approach of ranking donors by their current giving. Based on those results, the notebook recommends using current giving as a practical starting point for prioritization and continuing to use a randomized holdout to measure the impact of outreach.
 
 ## Approach and methods
 
-- **Exploratory analysis:** Examined giving patterns, target-event frequency, donor history, recurring gifts, engagement coverage, cultivation, and legacy-record quality.
-- **Feature and data considerations:** Considered recency, frequency, gift amounts, tenure, upgrade history, annualized recurring value, and observed engagement. Missing Passport information was treated as missing coverage, not as evidence of no engagement.
-- **Rare-event evaluation:** Focused on precision-oriented ranking and precision-recall measures rather than relying on overall accuracy.
-- **Time-based validation:** Used historical training periods, a validation year, and a separate shock-year test; household members were kept within the same split.
-- **Outreach analysis:** Used the randomized contact/holdout design to compare subsequent giving and assess prioritization within the officers' selected lists.
+- **Exploratory analysis:** Reviewed giving patterns, donor history, recurring gifts, engagement coverage, cultivation activity, and potential issues in legacy records.
+- **Feature considerations:** Looked at giving recency, frequency, amounts, donor tenure, upgrade history, annualized recurring gifts, and available engagement information. Missing Passport data was treated as a gap in coverage, not proof that a donor was disengaged.
+- **Rare-event evaluation:** Used precision-focused ranking and precision-recall measures because higher-value upgrades were relatively uncommon.
+- **Time-based validation:** Evaluated models using historical training periods, a validation year, and a separate shock-year test. Household members were kept in the same data split.
+- **Outreach analysis:** Used the randomized contact and holdout groups to compare subsequent giving and examine how calls could be prioritized within existing officer lists.
 
 ## Business value
 
-A useful prioritization rule can help a fundraising team allocate limited calling and stewardship capacity toward prospects with stronger observed giving signals. In this analysis, focusing calls on the top half of the selected list preserved most of the additional upgrades associated with outreach while reducing the number of calls required.
+Fundraising teams have limited time for donor research, calls, and ongoing stewardship. A useful prioritization approach can help direct that time toward prospects with stronger giving signals.
 
-The findings provide a practical starting point for testing a more focused cultivation workflow. They do not establish that the same results will occur in production or that the approach can identify prospects outside the officers' existing call lists.
+In this analysis, focusing on the top half of the selected call list was estimated to preserve most of the additional upgrades associated with outreach while cutting the number of calls in half. This offers a practical starting point for a more focused cultivation process.
+
+The results should not be interpreted as a guarantee of future fundraising outcomes. They also apply to donors already selected for officers' call lists, rather than the entire donor database.
 
 ## Challenges and limitations
 
-- **Rare outcomes:** Higher-value upgrades are uncommon, so model evaluation must account for class imbalance and uncertainty.
-- **Synthetic data:** The course project used synthetic data. The reported rates and comparisons demonstrate analytical feasibility; they are not estimates of expected lift on PBS Utah's real donor file.
-- **Legacy household records:** Historical gifts can be associated with more than one household member, creating a risk of double-counting or incorrect individual attribution.
-- **Incomplete engagement data:** Passport data is available only for consenting members and is missing for much of the donor population. Missing records should not be interpreted as low engagement.
-- **Leakage and validation:** Outreach fields must be handled carefully because contact occurs as part of the intervention. Time-based testing is important, and results from a shock year may differ from ordinary years.
-- **Scope of inference:** The contact findings apply to donors already selected for officers' lists, not to all donors in the database.
+- **Rare outcomes:** Higher-value upgrades were uncommon, which made model evaluation more challenging and required attention to class imbalance and uncertainty.
+- **Synthetic data:** The course project used synthetic data. The rates and comparisons in the notebooks demonstrate the analytical approach, but they should not be treated as estimates of the results PBS Utah would see with its actual donor records.
+- **Legacy household records:** Some historical gifts may be associated with more than one household member, creating a risk of double-counting or attributing gifts to the wrong person.
+- **Incomplete engagement data:** Passport data was available only for consenting members and was missing for much of the donor population. A missing record does not necessarily mean a donor was not engaged.
+- **Leakage and validation:** Outreach information needs to be handled carefully because contact is part of the intervention being evaluated. Time-based testing also matters, especially when results from an unusual year may not reflect typical giving patterns.
+- **Scope of the findings:** The outreach analysis focused on donors already selected for officers' call lists. The results may not apply to donors outside those lists.
 
-Any operational use would require approved access to real data, retraining and validation inside PBS Utah's authorized environment, and continued review by fundraising staff.
+Before applying this approach in practice, PBS Utah would need to validate it using approved real donor data and review the results with its fundraising team.
 
 ## What I learned
 
-This project strengthened my ability to translate a business problem into an analytics question, conduct structured exploratory analysis, think carefully about target definitions and data quality, and evaluate models for rare outcomes. It also reinforced the importance of temporal validation, leakage controls, interpretable recommendations, and communicating the limits of synthetic-data results. A key lesson was that a simpler benchmark can be more useful to a business team than a more complex model when it performs as well or better under realistic evaluation.
+This project gave me experience turning a business problem into a set of concrete analytics questions and working through the data challenges that come with answering them. I strengthened my skills in exploratory analysis, feature development, statistical modeling, and model evaluation, particularly when working with rare outcomes.
+
+One of my biggest takeaways was that a more complex model is not always the better choice. In this case, a simple ranking based on current giving performed as well as or better than the more advanced approaches we tested. That reinforced the importance of choosing methods that are not only statistically sound, but also understandable and useful to the people making decisions.
 
 ## Tools and skills
 
@@ -65,8 +71,8 @@ This project strengthened my ability to translate a business problem into an ana
 
 ## Reproducibility and data notice
 
-The notebooks document the analysis and include their own methodological notes. The course materials used synthetic data; no real donor records or project datasets are included in this repository. The notebooks may refer to course-provided data locations for reproduction. Those data files are intentionally not included here.
+The notebooks include the analysis and methodological notes for this project. The course materials used synthetic data, and this repository does not contain real donor records or project datasets. Some notebook steps may refer to data files provided separately as part of the course.
 
 ---
 
-*Individual work by Anna Reimers. PBS Utah Donor Prospect Analytics case competition project, University of Utah M.S. Business Analytics, 2026.*
+*Individual work by Anna Reimers | PBS Utah Donor Prospect Analytics case competition | University of Utah, M.S. Business Analytics, 2026*
